@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "a-lazy-engineer-acquisition",
+  "description": "Replay the lead review and prior-contact exclusion checks for the acquisition workflow.",
+  "evaluation": {
+    "cases": [
+      {
+        "id": "acquisition-review",
+        "origin": "A draft queue must exclude contacted organizations and opt-outs, check source freshness, and cap its batch.",
+        "command": "node --test tools/acquisition-review.test.mjs",
+        "expectExit": 0,
+        "maxDurationMs": 30000
+      }
+    ]
+  }
+}

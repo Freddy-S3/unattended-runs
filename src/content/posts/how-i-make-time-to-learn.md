@@ -1,25 +1,25 @@
 ---
 title: "How I make time to learn while working full-time"
-description: "Use the gaps you already have, keep focused time for practice, and automate recurring work to make more room for learning."
+description: "Use routine time for listening, reserve focused time for practice, and track whether automation saves time."
 pubDate: 2026-12-31
 tags: ["self-taught", "learning", "ai-engineering"]
 draft: false
 ---
 
-When I was trying to learn Japanese while working full-time, the difficult part was making about an hour a day happen consistently. I started looking at what I already did during the day and asking where a bit of learning would fit.
+When I studied Japanese while working full-time, I aimed for about an hour a day. I used routine time for listening and kept focused time for exercises.
 
-## Use the time you already have
+| Time available | What to use it for |
+| --- | --- |
+| Train commute | Listen to an audiobook, technical article, or Japanese conversation. |
+| Shower | Try a speaker outside the shower or headphones the manufacturer rates for shower use. |
+| A quiet block | Do workbook exercises, write code, or try an AI tool on a real task. |
 
-A train ride is a good place for an audiobook or an audio version of a technical article. I can listen without finding a seat, opening a laptop, or deciding to study after I get home. That discovery changed how I thought about my commute. I wrote more about [how a data plan made that habit practical](/blog/the-highest-leverage-productivity-change-was-a-data-plan/).
+## Use automation to reclaim time
 
-You can apply the same idea to smaller routines. An audiobook in the shower is one example. A speaker outside the shower works, or headphones the manufacturer specifically rates for that use. The point is to find a moment that already exists and pair it with something you want to hear.
+Freeing time for this blog and for learning was one reason I started using AI in my workflow.
 
-Listening and practicing serve different purposes. A commute can give you time to hear a Japanese conversation or learn what an AI tool is meant to do. Workbook exercises and trying the tool on a real task still deserve time you can concentrate on them.
+1. Pick a recurring task with repeatable inputs and a result you can check.
+2. Automate one step. Count setup, oversight, and corrections when comparing time with the manual process.
+3. Keep the automation if it saves time over repeated runs. Decide in advance what you'll do with that time.
 
-## Free up time instead of filling every gap
-
-I also wanted to make room in the working day. That was one of the reasons I got into AI: I wanted to spend less time repeating the same steps and more time learning, working on this blog, and getting better at using AI itself.
-
-A useful first candidate is a task you do often enough to recognize the steps. Write down what you give it, what a good result looks like, and what you still need to check. Try automating one part. Keep the change if running and reviewing it takes less effort than doing that part yourself.
-
-Then decide what the time is for. You might use it for the next chapter of a textbook, an experiment with a new agent, or a draft you want to finish. Getting a piece of time back is an opportunity to choose what you want to do with it.
+For the commute setup, see [How I made commute time useful for learning](/blog/the-highest-leverage-productivity-change-was-a-data-plan/).

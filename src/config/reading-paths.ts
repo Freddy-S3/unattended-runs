@@ -2,7 +2,7 @@ export const READING_PATHS = [
   {
     id: "start-here",
     title: "AI for software engineers",
-    description: "Start with a two-minute change to how you talk to an AI agent. Then learn how to give it useful work, review the result, and build a workflow you can trust.",
+    description: "Dictate a coding request, choose an operating mode, design reusable skills, run agents unattended, and evaluate new tools.",
     slugs: [
       "voice-to-text-for-ai-coding",
       "pick-your-posture-before-the-prompt",
@@ -14,7 +14,7 @@ export const READING_PATHS = [
   {
     id: "learning-on-the-side",
     title: "Learning on the side",
-    description: "How I make time to learn alongside a full-time job, and what teaching myself Japanese taught me about sticking with a new skill.",
+    description: "Make time alongside a full-time job, follow a Japanese study sequence, and build a repeatable self-study routine.",
     slugs: [
       "how-i-make-time-to-learn",
       "how-i-taught-myself-japanese",

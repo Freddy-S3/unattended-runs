@@ -34,5 +34,10 @@ replace them.
 
 ## Repository specifics
 
-No repository-specific agent conventions have been recorded yet. Add them below this line
-as they emerge; the rules above are not repeated here on purpose.
+### Editorial standard for articles
+
+- Write concise, objective references that a reader can use for study or share in an interview. State the answer or method in the opening paragraph.
+- Use headings, steps, examples, or comparison tables when they help the reader apply the material. Include decision criteria, tradeoffs, and checks where relevant.
+- Keep personal details when they explain a real choice or result. Distinguish firsthand observations from general recommendations and label illustrative examples. Verify technical claims against primary sources when possible. Avoid unsupported results, credentials, and generalizations.
+- Cut scene setting, repeated conclusions, rhetorical questions, hype, and filler. Read the draft once just for sentences that can be removed.
+- Keep established article URLs stable when revising titles or copy.

@@ -582,6 +582,26 @@ article.post-body li {
   margin-bottom: var(--space-2);
 }
 
+article.post-body table {
+  width: 100%;
+  margin: 0 0 var(--space-5);
+  border-collapse: collapse;
+  color: var(--color-text-dim);
+  overflow-wrap: break-word;
+}
+
+article.post-body th,
+article.post-body td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+article.post-body th {
+  color: var(--color-text);
+}
+
 article.post-body blockquote {
   margin: var(--space-6) 0;
   padding: var(--space-4) var(--space-5);

@@ -1,83 +1,95 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { PILLARS } from "../../config/pillars";
+import { getReadingPaths } from "../../config/reading-paths";
 import { SITE_NAME } from "../../config/site";
 
-const allPosts = await getCollection("posts", ({ data }) => !data.draft);
-const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const [featured, ...rest] = posts;
-
-function excerpt(body: string, length = 220) {
-  const plain = body
-    .replace(/^---[\s\S]*?---/, "")
-    .replace(/[#*`>_[\]()]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return plain.length > length ? `${plain.slice(0, length).trim()}…` : plain;
-}
-
-function formatDate(date: Date) {
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
+const posts = await getCollection("posts", ({ data }) => !data.draft);
+const paths = getReadingPaths(posts);
+const inPath = new Set(paths.flatMap((path) => path.posts.map((post) => post.slug)));
+const otherPosts = posts
+  .filter((post) => !inPath.has(post.slug))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <BaseLayout
   title={`Blog — ${SITE_NAME}`}
-  description="Posts on agentic harness engineering and self-directed learning."
+  description="A beginner reading path for software engineers learning to work with AI, with companion articles on self-directed learning."
   section="blog"
 >
-  <p class="section-label">Blog</p>
-  <h1 class="page-title">Notes on compounding leverage</h1>
+  <h1 class="page-title">Start learning here</h1>
 
-  {
-    featured && (
-      <section class="hero">
-        <p class="hero-kicker">Latest run</p>
-        <h2>
-          <a href={`/blog/${featured.slug}/`}>{featured.data.title}</a>
-        </h2>
-        <div class="post-meta">{formatDate(featured.data.pubDate)}</div>
-        <p class="hero-excerpt">{featured.data.description || excerpt(featured.body, 260)}</p>
-        <a class="read-more" href={`/blog/${featured.slug}/`}>Read the post &rarr;</a>
-      </section>
-    )
-  }
+  {paths.map((path) => (
+    <section class="reading-path" id={path.id} aria-labelledby={`${path.id}-heading`}>
+      <h2 id={`${path.id}-heading`}>{path.title}</h2>
+      <p>{path.description}</p>
+      <ol class="reading-steps">
+        {path.posts.map((post) => (
+          <li>
+            <h3><a href={`/blog/${post.slug}/`}>{post.data.title}</a></h3>
+            <p>{post.data.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
 
-  <p class="section-label">Two threads</p>
-  <ul class="pillar-grid">
-    {PILLARS.map((pillar) => (
-      <li>
-        <a class="pillar-card" href={`/blog/tags/${pillar.tag}/`}>
-          <h3>{pillar.label}</h3>
-          <p>{pillar.description}</p>
-        </a>
-      </li>
-    ))}
-  </ul>
-
-  {
-    rest.length > 0 && (
-      <>
-        <p class="section-label">Earlier runs</p>
-        <ul class="post-grid">
-          {rest.map((post) => (
-            <li class="post-card">
-              <h3>
-                <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
-              </h3>
-              <div class="post-meta">{formatDate(post.data.pubDate)}</div>
-              <p>{post.data.description || excerpt(post.body)}</p>
-              <div class="tag-row">
-                {post.data.tags.map((tag) => (
-                  <a class="tag" href={`/blog/tags/${tag}/`}>{tag}</a>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  }
+  {otherPosts.length > 0 && (
+    <section aria-labelledby="more-posts">
+      <h2 id="more-posts">More articles</h2>
+      <ul class="post-grid">
+        {otherPosts.map((post) => (
+          <li class="post-card">
+            <h3><a href={`/blog/${post.slug}/`}>{post.data.title}</a></h3>
+            <p>{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
+
+<style>
+  .reading-path {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-8);
+  }
+
+  .reading-path > h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--fs-lg);
+  }
+
+  .reading-path p {
+    margin: 0;
+    color: var(--color-text-dim);
+  }
+
+  .reading-steps {
+    margin: var(--space-5) 0 0;
+    padding-inline-start: var(--space-6);
+  }
+
+  .reading-steps li {
+    padding: var(--space-4) var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .reading-steps li:first-child {
+    background: var(--color-bg-raised);
+  }
+
+  .reading-steps li::marker {
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+  }
+
+  .reading-steps h3 {
+    margin: 0 0 var(--space-1);
+    font-size: var(--fs-md);
+  }
+
+  .reading-steps li p {
+    font-size: var(--fs-sm);
+  }
+</style>

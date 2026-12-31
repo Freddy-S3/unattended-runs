@@ -42,7 +42,7 @@ function resolveSiteUrl(): string {
 export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "A Lazy Engineer";
 export const SITE_DESCRIPTION =
-  "Notes on compounding leverage: agentic dev harnesses, unattended coding workflows, and the self-teaching that keeps up with them.";
+  "Practical guides for software engineers learning to work with AI, and for anyone making time to teach themselves something new.";
 
 // Analytics configuration.
 //

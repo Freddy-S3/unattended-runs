@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import NewsletterSignup from "../../components/NewsletterSignup.astro";
+import { getReadingPaths } from "../../config/reading-paths";
 import { SITE_NAME } from "../../config/site";
 
 export async function getStaticPaths() {
@@ -15,6 +16,9 @@ export async function getStaticPaths() {
 
 const { post, allPosts } = Astro.props;
 const { Content } = await post.render();
+const path = getReadingPaths(allPosts).find((entry) => entry.posts.some((p) => p.slug === post.slug));
+const stepIndex = path?.posts.findIndex((p) => p.slug === post.slug) ?? -1;
+const next = path?.posts[stepIndex + 1];
 
 // Naive tag-overlap "related posts": rank other published posts by number of
 // shared tags, drop zero-overlap posts, keep the top 3.
@@ -38,6 +42,11 @@ const related = allPosts
   section="blog"
 >
   <article class="post-body">
+    {path && (
+      <p class="path-context">
+        <a href={`/blog/#${path.id}`}>{path.title}</a> · {stepIndex + 1} of {path.posts.length}
+      </p>
+    )}
     <h1>{post.data.title}</h1>
     <div class="post-meta">
       {post.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
@@ -55,6 +64,13 @@ const related = allPosts
     <Content />
 
     <AdSlot slot="4444444444" label="End of post" />
+
+    {next && (
+      <nav class="path-next" aria-label="Next article in the reading path">
+        <p>Next in {path?.title}</p>
+        <a href={`/blog/${next.slug}/`}>{next.data.title} &rarr;</a>
+      </nav>
+    )}
 
     <NewsletterSignup />
 
@@ -78,3 +94,23 @@ const related = allPosts
 
   <p><a class="back-link" href="/blog/">&larr; Back to all posts</a></p>
 </BaseLayout>
+
+<style>
+  .path-context {
+    color: var(--color-text-dim);
+    font-size: var(--fs-sm);
+  }
+
+  .path-next {
+    margin: var(--space-7) 0;
+    padding: var(--space-4);
+    border-left: 2px solid var(--color-accent);
+    background: var(--color-bg-raised);
+  }
+
+  .path-next p {
+    margin: 0 0 var(--space-1);
+    font-size: var(--fs-sm);
+    color: var(--color-text-dim);
+  }
+</style>

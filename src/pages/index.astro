@@ -1,31 +1,17 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SERVICE_BRANCHES } from "../config/services";
 import { SITE_NAME } from "../config/site";
-
-// The homepage is the fork between the two top-level sections rather than the
-// blog itself - the blog lives at /blog/. It still surfaces the newest post,
-// because an empty-looking landing page gives a first-time visitor no reason
-// to pick either direction.
-const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
-const latest = posts[0];
-
-function formatDate(date: Date) {
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
 ---
 
-<BaseLayout title={`${SITE_NAME} — notes on compounding leverage`} section="home">
+<BaseLayout title={`${SITE_NAME} — learn to work with AI`} section="home">
   <section class="landing-hero">
-    <h1>Notes on compounding leverage, and the work behind them.</h1>
+    <h1>Learn to work with AI, one small step at a time.</h1>
     <p>
-      Agentic development harnesses, unattended coding runs, and the self-teaching that keeps up
-      with a field reinventing its tooling every few months. Written up in the blog, and offered
-      as work in the services below.
+      New to coding with AI? Start by saying what you want an agent to do. Then learn how to
+      give it a useful task, review the work, and decide what you can automate.
     </p>
+    <a class="read-more" href="/blog/#start-here">Start the beginner reading path &rarr;</a>
   </section>
 
   <section class="outcome-panel" aria-labelledby="outcome-heading">
@@ -47,15 +33,14 @@ function formatDate(date: Date) {
     </ul>
   </section>
 
-  <p class="section-label">Two sections</p>
   <ul class="section-grid">
     <li>
       <a class="section-card" href="/blog/">
         <span class="section-card__kicker">Blog</span>
-        <h2>Posts on harnesses and self-teaching</h2>
+        <h2>AI for software engineers</h2>
         <p>
-          Two pillars: designing agentic coding harnesses, and the method for learning a skill
-          solo and staying current afterwards. {posts.length} posts so far.
+          Follow the beginner reading path, or explore companion articles on teaching yourself
+          a skill and making time to practice.
         </p>
         <span class="section-card__more">Read the blog &rarr;</span>
       </a>
@@ -106,20 +91,11 @@ function formatDate(date: Date) {
     ))}
   </ul>
 
-  {
-    latest && (
-      <>
-        <p class="section-label">Latest post</p>
-        <section class="hero">
-          <p class="hero-kicker">Latest run</p>
-          <h2>
-            <a href={`/blog/${latest.slug}/`}>{latest.data.title}</a>
-          </h2>
-          <div class="post-meta">{formatDate(latest.data.pubDate)}</div>
-          <p class="hero-excerpt">{latest.data.description}</p>
-          <a class="read-more" href={`/blog/${latest.slug}/`}>Read the post &rarr;</a>
-        </section>
-      </>
-    )
-  }
 </BaseLayout>
+
+<style>
+  .landing-hero .read-more {
+    display: inline-block;
+    margin-top: var(--space-4);
+  }
+</style>
